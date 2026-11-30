@@ -1,8 +1,4 @@
 
-### TODO: change name of "modbus_write" to "modbus_request"
-### TODO: change name of "modbus_read" to "modbus_response"
-
-
 import tkinter as tk
 from tkinter import ttk
 from tkinter import filedialog
@@ -2242,6 +2238,82 @@ def tk_specifications_select(event):
         specification_modbus_read_response_register_data_hb_text = item['specification_modbus_read_response_register_data_hb_text']
         specification_modbus_read_response_register_data_lb_text = item['specification_modbus_read_response_register_data_lb_text']
         ###
+        specifications_modbus_read_response_text_intro_text.delete("1.0", tk.END)
+        specifications_modbus_read_response_text_intro_text.insert("1.0", specification_modbus_read_response_intro_text)
+        specifications_modbus_read_response_entry_slave_address_text.delete(0, tk.END)
+        specifications_modbus_read_response_entry_slave_address_text.insert(0, specification_modbus_read_response_slave_address_text)
+        specifications_modbus_read_response_entry_function_code_text.delete(0, tk.END)
+        specifications_modbus_read_response_entry_function_code_text.insert(0, specification_modbus_read_response_function_code_text)
+        specifications_modbus_read_response_entry_byte_count_text.delete(0, tk.END)
+        specifications_modbus_read_response_entry_byte_count_text.insert(0, specification_modbus_read_response_byte_count_text)
+        specifications_modbus_read_response_entry_register_data_hb_text.delete(0, tk.END)
+        specifications_modbus_read_response_entry_register_data_hb_text.insert(0, specification_modbus_read_response_register_data_hb_text)
+        specifications_modbus_read_response_entry_register_data_lb_text.delete(0, tk.END)
+        specifications_modbus_read_response_entry_register_data_lb_text.insert(0, specification_modbus_read_response_register_data_lb_text)
+    ###
+    # jump
+    elif specification_template_text == 'modbus_fc01':
+        specifications_frame_modbus_tabs.select(specifications_frame_center_bottom_modbus_function_tab)
+        ###
+        sql_items = sql_utils.sql__get_all__by_specification_id__new(
+            db_filepath,
+            specifications_modbus_function_fc01_table_name,
+            specification_id,
+        )
+        sql_item = sql_items[0]
+        print(json.dumps(sql_item, indent=4))
+        # quit()
+        specification_modbus_function_fc01_request_intro_text = sql_item['specification_modbus_function_fc01_request_intro_text']
+        specification_modbus_function_fc01_request_starting_address_text = sql_item['specification_modbus_function_fc01_request_starting_address_text']
+        specification_modbus_function_fc01_request_quantity_of_coils_text = sql_item['specification_modbus_function_fc01_request_quantity_of_coils_text']
+        specification_modbus_function_fc01_response_intro_text = sql_item['specification_modbus_function_fc01_response_intro_text']
+        specification_modbus_function_fc01_response_byte_count_text = sql_item['specification_modbus_function_fc01_response_byte_count_text']
+        specification_modbus_function_fc01_response_coil_status_text = sql_item['specification_modbus_function_fc01_response_coil_status_text']
+
+        ###
+        specifications_modbus_function_fc01_request_text_intro_text.delete("1.0", tk.END)
+        specifications_modbus_function_fc01_request_text_intro_text.insert("1.0", specification_modbus_function_fc01_request_intro_text)
+        specifications_modbus_function_fc01_request_entry_starting_address_text.delete(0, tk.END)
+        specifications_modbus_function_fc01_request_entry_starting_address_text.insert(0, specification_modbus_function_fc01_request_starting_address_text)
+        specifications_modbus_function_fc01_request_entry_quantity_of_coils_text.delete(0, tk.END)
+        specifications_modbus_function_fc01_request_entry_quantity_of_coils_text.insert(0, specification_modbus_function_fc01_request_quantity_of_coils_text)
+        
+        specifications_modbus_function_fc01_response_text_intro_text.delete("1.0", tk.END)
+        specifications_modbus_function_fc01_response_text_intro_text.insert("1.0", specification_modbus_function_fc01_response_intro_text)
+        specifications_modbus_function_fc01_response_entry_byte_count_text.delete(0, tk.END)
+        specifications_modbus_function_fc01_response_entry_byte_count_text.insert(0, specification_modbus_function_fc01_response_byte_count_text)
+        specifications_modbus_function_fc01_response_entry_coil_status_text.delete(0, tk.END)
+        specifications_modbus_function_fc01_response_entry_coil_status_text.insert(0, specification_modbus_function_fc01_response_coil_status_text)
+        
+        # specifications_modbus_function_fc01_request_entry_starting_address_hb_text.delete(0, tk.END)
+        # specifications_modbus_function_fc01_request_entry_starting_address_hb_text.insert(0, specification_modbus_read_request_starting_address_hb_text)
+        # specifications_modbus_function_fc01_request_entry_starting_address_lb_text.delete(0, tk.END)
+        # specifications_modbus_function_fc01_request_entry_starting_address_lb_text.insert(0, specification_modbus_read_request_starting_address_lb_text)
+        # specifications_modbus_function_fc01_request_entry_quantity_of_registers_hb_text.delete(0, tk.END)
+        # specifications_modbus_function_fc01_request_entry_quantity_of_registers_hb_text.insert(0, specification_modbus_read_request_quantity_of_registers_hb_text)
+        # specifications_modbus_function_fc01_request_entry_quantity_of_registers_lb_text.delete(0, tk.END)
+        # specifications_modbus_function_fc01_request_entry_quantity_of_registers_lb_text.insert(0, specification_modbus_read_request_quantity_of_registers_lb_text)
+        
+        """
+        ###
+        ###
+        ###
+        # jump
+        specifications_frame_modbus_tabs.select(specifications_frame_center_bottom_modbus_read_tab)
+        ###
+        item = sql_utils.sql_specifications_modbus_read_response_get_by_specification_id(
+            db_filepath,
+            specifications_modbus_read_response_table_name,
+            specification_id,
+        )
+        print(json.dumps(item, indent=4))
+        specification_modbus_read_response_intro_text = item['specification_modbus_read_response_intro_text']
+        specification_modbus_read_response_slave_address_text = item['specification_modbus_read_response_slave_address_text']
+        specification_modbus_read_response_function_code_text = item['specification_modbus_read_response_function_code_text']
+        specification_modbus_read_response_byte_count_text = item['specification_modbus_read_response_byte_count_text']
+        specification_modbus_read_response_register_data_hb_text = item['specification_modbus_read_response_register_data_hb_text']
+        specification_modbus_read_response_register_data_lb_text = item['specification_modbus_read_response_register_data_lb_text']
+        ###
         specifications_modbus_read_response_entry_slave_address_text
         specifications_modbus_read_response_text_intro_text.delete("1.0", tk.END)
         specifications_modbus_read_response_text_intro_text.insert("1.0", specification_modbus_read_response_intro_text)
@@ -2255,6 +2327,7 @@ def tk_specifications_select(event):
         specifications_modbus_read_response_entry_register_data_hb_text.insert(0, specification_modbus_read_response_register_data_hb_text)
         specifications_modbus_read_response_entry_register_data_lb_text.delete(0, tk.END)
         specifications_modbus_read_response_entry_register_data_lb_text.insert(0, specification_modbus_read_response_register_data_lb_text)
+        """
 
 def tk_specifications_move_record(direction):
     selected = specifications_tree.selection()
@@ -2361,16 +2434,38 @@ def tk_specifications_modbus_set():
     item = specifications_tree.selection()[0]
     specification_id = specifications_tree.item(item)["values"][0]
     print(specification_id)
-    sql_specifications_modbus_set(
+    # jump
+    fields = {
+        'specification_id': specification_id,
+        'specification_modbus_mode_text': specification_modbus_mode_text,
+        'specification_modbus_role_text': specification_modbus_role_text,
+        'specification_modbus_baud_rate_text': specification_modbus_baud_rate_text,
+        'specification_modbus_device_id_text': specification_modbus_device_id_text,
+        'specification_modbus_data_bits_text': specification_modbus_data_bits_text,
+        'specification_modbus_stop_bits_text': specification_modbus_stop_bits_text,
+        'specification_modbus_parity_text': specification_modbus_parity_text,
+    }
+    # sql_utils.sql__drop__new(
+    #     db_filepath, 
+    #     specifications_modbus_table_name,
+    # )
+    sql_utils.sql__set__new(
+        db_filepath,
+        specifications_modbus_table_name,
         specification_id,
-        specification_modbus_mode_text,
-        specification_modbus_role_text,
-        specification_modbus_baud_rate_text,
-        specification_modbus_device_id_text,
-        specification_modbus_data_bits_text,
-        specification_modbus_stop_bits_text,
-        specification_modbus_parity_text,
+        fields,
     )
+    # specifications_modbus_general_fields
+    # sql_specifications_modbus_set(
+    #     specification_id,
+    #     specification_modbus_mode_text,
+    #     specification_modbus_role_text,
+    #     specification_modbus_baud_rate_text,
+    #     specification_modbus_device_id_text,
+    #     specification_modbus_data_bits_text,
+    #     specification_modbus_stop_bits_text,
+    #     specification_modbus_parity_text,
+    # )
     # tk_specifications_view()
 
 def tk_specifications_modbus_delete():
@@ -2414,7 +2509,6 @@ def tk_specifications_rs485_delete():
     )
     # specifications_tree.delete(item)
 
-# ;jump
 def tk_specifications_modbus_write_set():
     specifications_modbus_write_request_intro_text = specifications_modbus_write_request_text_intro_text.get("1.0", tk.END)
     specifications_modbus_write_request_slave_address_text = specifications_modbus_write_request_entry_slave_address_text.get()
@@ -3058,7 +3152,6 @@ def tk_specifications_modbus_function_fc01_set():
     #     specifications_modbus_function_fc01_response_byte_count_text,
     #     specifications_modbus_function_fc01_response_coil_status_text,
     # ]
-    
     fields = {
         'specification_id': specification_id,
         'specification_modbus_function_fc01_request_intro_text': specifications_modbus_function_fc01_request_intro_text,
@@ -3068,6 +3161,11 @@ def tk_specifications_modbus_function_fc01_set():
         'specification_modbus_function_fc01_response_byte_count_text': specifications_modbus_function_fc01_response_byte_count_text,
         'specification_modbus_function_fc01_response_coil_status_text': specifications_modbus_function_fc01_response_coil_status_text,
     }
+    
+    # sql_utils.sql__drop__new(
+    #     db_filepath,
+    #     specifications_modbus_function_fc01_table_name,
+    # )
 
     sql_utils.sql__set__new(
         db_filepath,
@@ -3694,7 +3792,7 @@ def markdown_specifications_create():
             output_text += dedent(f'''
                 | Setting                  | Value (HEX)                          |
                 | ------------------------ | ------------------------------------ |
-                | Slave Address                 | {specifications_modbus_write_slave_address_text} |
+                | Slave Address            | {specifications_modbus_write_slave_address_text} |
                 | Function Code            | {specifications_modbus_write_function_code_text} |
                 | Coil Address - High Byte | {specifications_modbus_write_coil_address_hb_text} |
                 | Coil Address - Low Byte  | {specifications_modbus_write_coil_address_lb_text} |
@@ -3731,8 +3829,7 @@ def markdown_specifications_create():
             # ''')
 
             ################################################################################
-            
-                
+
             output_text += dedent(f'''
                 The Relay Module (Slave) shall respond back to CORE (Master) with the following message when the request is accepted.
             ''')
@@ -3946,10 +4043,8 @@ def markdown_specifications_create():
             # output_text += dedent(f'''
             #     ---
             # ''')
-            
-        # ;jump
-        elif specification_template_text.strip().lower() == 'modbus_fc01':
 
+        elif specification_template_text.strip().lower() == 'modbus_fc01':
             sql_items = sql_utils.sql__get_all__by_specification_id__new(
                 db_filepath,
                 specifications_modbus_function_fc01_table_name,
@@ -3958,7 +4053,6 @@ def markdown_specifications_create():
             sql_item = sql_items[0]
             print(json.dumps(sql_item, indent=4))
             # quit()
-            # TODO
             specification_modbus_function_fc01_request_intro_text = sql_item['specification_modbus_function_fc01_request_intro_text']
             specification_modbus_function_fc01_request_starting_address_text = sql_item['specification_modbus_function_fc01_request_starting_address_text']
             specification_modbus_function_fc01_request_quantity_of_coils_text = sql_item['specification_modbus_function_fc01_request_quantity_of_coils_text']
@@ -3972,19 +4066,32 @@ def markdown_specifications_create():
             print(specification_modbus_function_fc01_response_intro_text)
             print(specification_modbus_function_fc01_response_byte_count_text)
             print(specification_modbus_function_fc01_response_coil_status_text)
-            quit()
+            # quit()
             output_text += dedent(f'''
-                {specifications_modbus_read_request_intro_text}
+                {specification_modbus_function_fc01_request_intro_text}
             ''')
+            ###
+            items = sql_specifications_modbus_get_all()
+            item = items[0]
+            specifications_modbus_device_id_text = item['specification_modbus_device_id_text']
+            specifications_modbus_function_code_text = '1'
+            # print(json.dumps(items, indent=4))
+            # quit()
+            # jump
+            specifications_modbus_read_request_starting_address_hb_text = (int(specification_modbus_function_fc01_request_starting_address_text) >> 8) & 0xFF
+            specifications_modbus_read_request_starting_address_lb_text = int(specification_modbus_function_fc01_request_starting_address_text) & 0xFF
+            specifications_modbus_function_fc01_request_quantity_of_coils_hb_text = (int(specification_modbus_function_fc01_request_quantity_of_coils_text) >> 8) & 0xFF
+            specifications_modbus_function_fc01_request_quantity_of_coils_lb_text = int(specification_modbus_function_fc01_request_quantity_of_coils_text) & 0xFF
             hex_list = [
-                specifications_modbus_read_request_slave_address_text,
-                specifications_modbus_read_request_function_code_text,
-                specifications_modbus_read_request_starting_address_hb_text,
-                specifications_modbus_read_request_starting_address_lb_text,
-                specifications_modbus_read_request_quantity_of_registers_hb_text,
-                specifications_modbus_read_request_quantity_of_registers_lb_text,
+                f'{specifications_modbus_device_id_text}',
+                f'{specifications_modbus_function_code_text}',
+                f'{specifications_modbus_read_request_starting_address_hb_text}',
+                f'{specifications_modbus_read_request_starting_address_lb_text}',
+                f'{specifications_modbus_function_fc01_request_quantity_of_coils_hb_text}',
+                f'{specifications_modbus_function_fc01_request_quantity_of_coils_lb_text}',
             ]
-            print(json.dumps(specification_modbus_read_request_item, indent=4))
+            print(json.dumps(hex_list, indent=4))
+            # quit()
             try: 
                 data = bytes(int(x, 16) for x in hex_list)
                 crc = crc16(data)
@@ -3995,69 +4102,89 @@ def markdown_specifications_create():
                 low_byte  = 'XX'
                 high_byte = 0
                 low_byte  = 0
-
+            ###
             output_text += dedent(f'''
-                | Setting                           | Value (HEX)                          |
+                | Field                             | Value (HEX)                          |
                 | --------------------------------- | ------------------------------------ |
-                | Slave Address                     | {specifications_modbus_read_request_slave_address_text} |
-                | Function Code                     | {specifications_modbus_read_request_function_code_text} |
-                | Starting Address - High Byte      | {specifications_modbus_read_request_starting_address_hb_text} |
-                | Starting Address - Low Byte       | {specifications_modbus_read_request_starting_address_lb_text} |
-                | Quantity of Registers - High Byte | {specifications_modbus_read_request_quantity_of_registers_hb_text} |
-                | Quantity of Registers - Low Byte  | {specifications_modbus_read_request_quantity_of_registers_lb_text} |
+                | Slave Address                     | {str(specifications_modbus_device_id_text).zfill(2)} |
+                | Function Code                     | {str(specifications_modbus_function_code_text).zfill(2)} |
+                | Starting Address - High Byte      | {str(specifications_modbus_read_request_starting_address_hb_text).zfill(2)} |
+                | Starting Address - Low Byte       | {str(specifications_modbus_read_request_starting_address_lb_text).zfill(2)} |
+                | Quantity of Coils - High Byte     | {str(specifications_modbus_function_fc01_request_quantity_of_coils_hb_text).zfill(2)} |
+                | Quantity of Coils - Low Byte      | {str(specifications_modbus_function_fc01_request_quantity_of_coils_lb_text).zfill(2)} |
                 | CRC-16 - High Byte                | {high_byte:02X} |
                 | CRC-16 - Low Byte                 | {low_byte:02X}  |
             ''')
             data_frame = ' '.join([
-                specifications_modbus_read_request_slave_address_text, 
-                specifications_modbus_read_request_function_code_text, 
-                specifications_modbus_read_request_starting_address_hb_text, 
-                specifications_modbus_read_request_starting_address_lb_text, 
-                specifications_modbus_read_request_quantity_of_registers_hb_text, 
-                specifications_modbus_read_request_quantity_of_registers_lb_text, 
+                f'{specifications_modbus_device_id_text}', 
+                f'{specifications_modbus_function_code_text}', 
+                f'{specifications_modbus_read_request_starting_address_hb_text}', 
+                f'{specifications_modbus_read_request_starting_address_lb_text}', 
+                f'{specifications_modbus_function_fc01_request_quantity_of_coils_hb_text}', 
+                f'{specifications_modbus_function_fc01_request_quantity_of_coils_lb_text}', 
                 f'{low_byte:02X}',
                 f'{high_byte:02X}',
             ])
             print(data_frame)
-            print(specifications_modbus_read_request_slave_address_text)
-            print(specifications_modbus_read_request_function_code_text)
+            print(specifications_modbus_device_id_text)
+            print(specifications_modbus_function_code_text)
             print(specifications_modbus_read_request_starting_address_hb_text)
             print(specifications_modbus_read_request_starting_address_lb_text)
-            print(specifications_modbus_read_request_quantity_of_registers_hb_text)
-            print(specifications_modbus_read_request_quantity_of_registers_lb_text)
+            print(specifications_modbus_function_fc01_request_quantity_of_coils_hb_text)
+            print(specifications_modbus_function_fc01_request_quantity_of_coils_lb_text)
             # quit()
-
-            ###
-            ###
-            ###
-
             output_text += dedent(f'''
                 The complete response data frame is: {data_frame}
             ''')
 
-            specification_modbus_read_response_item = sql_utils.sql_specifications_modbus_read_response_get_by_specification_id(
+            ###
+            ###
+            ###
+
+            sql_items = sql_utils.sql__get_all__by_specification_id__new(
                 db_filepath,
-                specifications_modbus_read_response_table_name,
+                specifications_modbus_function_fc01_table_name,
                 specification_id,
             )
-            specification_modbus_read_response_intro_text = specification_modbus_read_response_item['specification_modbus_read_response_intro_text']
-            specification_modbus_read_response_slave_address_text = specification_modbus_read_response_item['specification_modbus_read_response_slave_address_text']
-            specification_modbus_read_response_function_code_text = specification_modbus_read_response_item['specification_modbus_read_response_function_code_text']
-            specification_modbus_read_response_byte_count_text = specification_modbus_read_response_item['specification_modbus_read_response_byte_count_text']
-            specification_modbus_read_response_register_data_hb_text = specification_modbus_read_response_item['specification_modbus_read_response_register_data_hb_text']
-            specification_modbus_read_response_register_data_lb_text = specification_modbus_read_response_item['specification_modbus_read_response_register_data_lb_text']
-            
+            ###
+            specification_modbus_function_fc01_request_intro_text = sql_item['specification_modbus_function_fc01_request_intro_text']
+            specification_modbus_function_fc01_request_starting_address_text = sql_item['specification_modbus_function_fc01_request_starting_address_text']
+            specification_modbus_function_fc01_request_quantity_of_coils_text = sql_item['specification_modbus_function_fc01_request_quantity_of_coils_text']
+            specification_modbus_function_fc01_response_intro_text = sql_item['specification_modbus_function_fc01_response_intro_text']
+            specification_modbus_function_fc01_response_byte_count_text = sql_item['specification_modbus_function_fc01_response_byte_count_text']
+            specification_modbus_function_fc01_response_coil_status_text = sql_item['specification_modbus_function_fc01_response_coil_status_text']
+            ###
+            print(specification_modbus_function_fc01_request_intro_text)
+            print(specification_modbus_function_fc01_request_starting_address_text)
+            print(specification_modbus_function_fc01_request_quantity_of_coils_text)
+            print(specification_modbus_function_fc01_response_intro_text)
+            print(specification_modbus_function_fc01_response_byte_count_text)
+            print(specification_modbus_function_fc01_response_coil_status_text)
             ###
             output_text += dedent(f'''
-                {specification_modbus_read_response_intro_text}
+                {specification_modbus_function_fc01_response_intro_text}
             ''')
+            ###
+            items = sql_specifications_modbus_get_all()
+            item = items[0]
+            specification_modbus_device_id_text = item['specification_modbus_device_id_text']
+            specification_modbus_function_code_text = '1'
+            # print(json.dumps(items, indent=4))
+            # quit()
+            # jump
+            # specification_modbus_function_fc01_response_coil_status_hb_text = (int(specification_modbus_function_fc01_response_coil_status_text) >> 8) & 0xFF
+            # specification_modbus_function_fc01_response_coil_status_lb_text = int(specification_modbus_function_fc01_response_coil_status_text) & 0xFF
+            specification_modbus_function_fc01_response_coil_status_hb_text = specification_modbus_function_fc01_response_coil_status_text
+            specification_modbus_function_fc01_response_coil_status_lb_text = specification_modbus_function_fc01_response_coil_status_text
             hex_list = [
-                specification_modbus_read_response_slave_address_text,
-                specification_modbus_read_response_function_code_text,
-                specification_modbus_read_response_byte_count_text,
-                specification_modbus_read_response_register_data_hb_text,
-                specification_modbus_read_response_register_data_lb_text,
+                f'{specification_modbus_device_id_text}',
+                f'{specification_modbus_function_code_text}',
+                f'{specification_modbus_function_fc01_response_byte_count_text}',
+                f'{specification_modbus_function_fc01_response_coil_status_hb_text}',
+                f'{specification_modbus_function_fc01_response_coil_status_lb_text}',
             ]
+            print(json.dumps(hex_list, indent=4))
+            ###
             try: 
                 data = bytes(int(x, 16) for x in hex_list)
                 crc = crc16(data)
@@ -4071,29 +4198,29 @@ def markdown_specifications_create():
             output_text += dedent(f'''
                 | Setting                           | Value (HEX)                          |
                 | --------------------------------- | ------------------------------------ |
-                | Slave Address                     | {specification_modbus_read_response_slave_address_text} |
-                | Function Code                     | {specification_modbus_read_response_function_code_text} |
-                | Byte Count                        | {specification_modbus_read_response_byte_count_text} |
-                | Register Data - High Byte         | {specification_modbus_read_response_register_data_hb_text} |
-                | Register Data - Low Byte          | {specification_modbus_read_response_register_data_lb_text} |
+                | Slave Address                     | {str(specification_modbus_device_id_text)} |
+                | Function Code                     | {str(specification_modbus_function_code_text)} |
+                | Byte Count                        | {str(specification_modbus_function_fc01_response_byte_count_text)} |
+                | Register Data - High Byte         | {str(specification_modbus_function_fc01_response_coil_status_hb_text)} |
+                | Register Data - Low Byte          | {str(specification_modbus_function_fc01_response_coil_status_lb_text)} |
                 | CRC-16 - High Byte                | {high_byte} |
                 | CRC-16 - Low Byte                 | {low_byte}  |
             ''')
             data_frame = ' '.join([
-                specification_modbus_read_response_slave_address_text, 
-                specification_modbus_read_response_function_code_text, 
-                specification_modbus_read_response_byte_count_text, 
-                specification_modbus_read_response_register_data_hb_text, 
-                specification_modbus_read_response_register_data_lb_text, 
+                specification_modbus_device_id_text, 
+                specification_modbus_function_code_text, 
+                specification_modbus_function_fc01_response_byte_count_text, 
+                specification_modbus_function_fc01_response_coil_status_hb_text, 
+                specification_modbus_function_fc01_response_coil_status_lb_text, 
                 f'{low_byte}',
                 f'{high_byte}',
             ])
             print(data_frame)
-            print(specification_modbus_read_response_slave_address_text)
-            print(specification_modbus_read_response_function_code_text)
-            print(specification_modbus_read_response_byte_count_text)
-            print(specification_modbus_read_response_register_data_hb_text)
-            print(specification_modbus_read_response_register_data_lb_text)
+            print(specification_modbus_device_id_text)
+            print(specification_modbus_function_code_text)
+            print(specification_modbus_function_fc01_response_byte_count_text)
+            print(specification_modbus_function_fc01_response_coil_status_hb_text)
+            print(specification_modbus_function_fc01_response_coil_status_lb_text)
             # quit()
 
             output_text += dedent(f'''
@@ -5080,7 +5207,7 @@ tk.Button(
     command=tk_specifications_modbus_delete
 ).pack(fill="x", padx=(padx, padx), pady=(10, 0))
 
-# MODBUS REGISTER MAP
+# MODBUS - REGISTER MAP
 # ..........................................................
 
 specifications_frame_center_bottom_modbus_register_map_tab = tk.Frame(specifications_frame_modbus_tabs)
@@ -5410,7 +5537,7 @@ specifications_modbus_function_fc01_response_frame_byte_count.pack(side="top", a
 tk.Label(specifications_modbus_function_fc01_response_frame_byte_count, text="Byte count", width=label_w, anchor="w",).pack(side="left", padx=(padx, padx), pady=(10, 0))
 specifications_modbus_function_fc01_response_entry_byte_count_text = tk.Entry(specifications_modbus_function_fc01_response_frame_byte_count)
 specifications_modbus_function_fc01_response_entry_byte_count_text.pack(side="left", padx=(padx, padx), pady=(10, 0))
-specifications_modbus_function_fc01_response_entry_byte_count_text.insert(0, "0")
+specifications_modbus_function_fc01_response_entry_byte_count_text.insert(0, "1")
 
 specifications_modbus_function_fc01_response_frame_coil_status = tk.Frame(specifications_frame_modbus_function_fc01_col_3)
 specifications_modbus_function_fc01_response_frame_coil_status.pack(side="top", anchor="nw", fill="x")

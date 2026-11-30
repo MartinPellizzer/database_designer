@@ -1309,3 +1309,20 @@ def sql__set__new(
     ))
     db.commit()
     db.close()
+
+
+# ----------------------------------------------------------
+# SQLITE MODBUS GENERAL
+# ----------------------------------------------------------
+
+specifications_modbus_general_fields = [
+    'specification_modbus_general_id',
+    'specification_id',
+    'specification_modbus_mode_text',
+    'specification_modbus_role_text',
+    'specification_modbus_baud_rate_text',
+    'specification_modbus_device_id_text',
+    'specification_modbus_data_bits_text', 
+    'specification_modbus_stop_bits_text', 
+    'specification_modbus_parity_text',
+]
