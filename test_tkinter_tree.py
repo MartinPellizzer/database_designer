@@ -4196,7 +4196,7 @@ def markdown_specifications_create():
                 high_byte = 'XX'
                 low_byte  = 'XX'
             output_text += dedent(f'''
-                | Setting                           | Value (HEX)                          |
+                | Field                           | Value (HEX)                          |
                 | --------------------------------- | ------------------------------------ |
                 | Slave Address                     | {str(specification_modbus_device_id_text)} |
                 | Function Code                     | {str(specification_modbus_function_code_text)} |
@@ -4222,6 +4222,39 @@ def markdown_specifications_create():
             print(specification_modbus_function_fc01_response_coil_status_hb_text)
             print(specification_modbus_function_fc01_response_coil_status_lb_text)
             # quit()
+
+            output_text += dedent(f'''
+                The complete response data frame is: {data_frame}
+            ''')
+            
+            output_text += dedent(f'''
+                ---
+            ''')
+
+            ###
+            ###
+            ###
+
+            output_text += dedent(f'''
+                The Relay Module (Slave) shall respond to CORE (Master) with an Error code if the request is not valid using the following message.
+            ''')
+            output_text += dedent(f'''
+                | Field                           | Value (HEX)                          |
+                | --------------------------------- | ------------------------------------ |
+                | Slave Address                     | {str(specification_modbus_device_id_text)} |
+                | Function Code                     | {str(specification_modbus_function_code_text)} |
+                | Exception Code                    | XX |
+                | CRC-16 - High Byte                | XX |
+                | CRC-16 - Low Byte                 | XX |
+            ''')
+
+            data_frame = ' '.join([
+                specification_modbus_device_id_text, 
+                specification_modbus_function_code_text, 
+                f'XX', 
+                f'XX',
+                f'XX',
+            ])
 
             output_text += dedent(f'''
                 The complete response data frame is: {data_frame}
