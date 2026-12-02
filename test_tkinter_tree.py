@@ -4259,11 +4259,90 @@ def markdown_specifications_create():
             output_text += dedent(f'''
                 The complete response data frame is: {data_frame}
             ''')
+            
+            output_text += dedent(f'''
+                ---
+            ''')
+
+            output_text += dedent(f'''
+                Example CORE (Master) Code:
+            ''')
+            adr = specification_modbus_function_fc01_request_starting_address_text
+            qty = specification_modbus_function_fc01_request_quantity_of_coils_text
+            output_text += dedent(f'''
+                ```arduino
+                void loop()
+                {{
+                    // ...
+
+                    const char* address_coil_{adr} = "{adr}";
+                    uint16_t address_coil_{adr}_zero_based = atoi(address_coil_{adr}) - 1;
+                    ret = node.readDiscreteInputs(address_coil_{adr}_zero_based, {qty});
+                    if (ret == node.ku8MBSuccess)
+                    {{
+                        int nn = node.getResponseBuffer(0);
+                        Serial.print("digital read RELAY_DRIVER_{adr}_PIN:");
+                        Serial.println(nn);
+                        lcd.setCursor(0, 1);
+                        lcd.print(nn);
+                    }}
+                    
+                    // ...
+                }}
+                ```
+            ''')
+            
+            output_text += dedent(f'''
+                ---
+            ''')
+
+            output_text += dedent(f'''
+                Example Module Realy (Slave) Code:
+            ''')
+            byte_count = specification_modbus_function_fc01_response_byte_count_text
+            coil_status = specification_modbus_function_fc01_response_coil_status_text
+            output_text += dedent(f'''
+                ```arduino
+                void setup() 
+                {{
+                    // ...
+
+                    slave.cbVector[CB_READ_DISCRETE_INPUTS] = readDiscreteInputs; // FC02
+                    
+                    // ...
+                }}
+
+                void loop()
+                {{
+
+                    uint8_t readDiscreteInputs(uint8_t fc, uint16_t address, uint16_t length, void* data)
+                    {{
+                        Serial.printf("FC=%u, Address=%u, Length=%u -> ", fc, address, length);
+
+                        if (length != {byte_count}) return STATUS_ILLEGAL_DATA_VALUE;
+                            
+                        // ...
+
+                        if (address == {adr})
+                        {{
+                            Serial.print("RELAY {adr} STATE: ");
+                            Serial.println(relay1_state);
+                            slave.writeCoilToBuffer({adr}, relay1_state);
+                            return STATUS_OK;
+                        }}
+                    
+                        // ...
+
+                        return STATUS_ILLEGAL_DATA_ADDRESS;
+                    }}
+                }}
+                ```
+            ''')
 
             # output_text += dedent(f'''
             #     ---
             # ''')
-            
+
         elif specification_template_text.strip().lower() == 'modbus_register_map':
             output_text += dedent(f'''
                 The following table lists the address ranges for different modbus operations.
@@ -4305,6 +4384,7 @@ def markdown_specifications_create():
                 | --------------------------------- | ------------------------------------ |
                 {registers_table_rows}
             ''')
+            
             
 
         output_text += dedent(f'''
