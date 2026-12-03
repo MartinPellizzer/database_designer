@@ -27,6 +27,7 @@ specifications_modbus_read_response_table_name = 'specifications_modbus_read_res
 specifications_modbus_register_map_table_name = 'specifications_modbus_register_map'
 specifications_modbus_register_map_range_table_name = 'specifications_modbus_register_map_range'
 specifications_modbus_function_fc01_table_name = 'specifications_modbus_function_fc01'
+specifications_modbus_function_fc05_table_name = 'specifications_modbus_function_fc05'
 
 requirements_statements_list_cur = []
 
@@ -2222,7 +2223,7 @@ def tk_specifications_select(event):
         ###
         ###
         ###
-        # jummp
+        # jump
         specifications_frame_modbus_tabs.select(specifications_frame_center_bottom_modbus_read_tab)
         ###
         item = sql_utils.sql_specifications_modbus_read_response_get_by_specification_id(
@@ -2251,7 +2252,6 @@ def tk_specifications_select(event):
         specifications_modbus_read_response_entry_register_data_lb_text.delete(0, tk.END)
         specifications_modbus_read_response_entry_register_data_lb_text.insert(0, specification_modbus_read_response_register_data_lb_text)
     ###
-    # jump
     elif specification_template_text == 'modbus_fc01':
         specifications_frame_modbus_tabs.select(specifications_frame_center_bottom_modbus_function_tab)
         ###
@@ -2298,7 +2298,6 @@ def tk_specifications_select(event):
         ###
         ###
         ###
-        # jump
         specifications_frame_modbus_tabs.select(specifications_frame_center_bottom_modbus_read_tab)
         ###
         item = sql_utils.sql_specifications_modbus_read_response_get_by_specification_id(
@@ -2327,7 +2326,42 @@ def tk_specifications_select(event):
         specifications_modbus_read_response_entry_register_data_hb_text.insert(0, specification_modbus_read_response_register_data_hb_text)
         specifications_modbus_read_response_entry_register_data_lb_text.delete(0, tk.END)
         specifications_modbus_read_response_entry_register_data_lb_text.insert(0, specification_modbus_read_response_register_data_lb_text)
-        """
+        """###
+    # jump
+    elif specification_template_text == 'modbus_fc05':
+        specifications_frame_modbus_tabs.select(specifications_frame_center_bottom_modbus_function_tab)
+        specifications_frame_modbus_function_tabs.select(specifications_frame_center_bottom_modbus_function_fc05_tab)
+        ###
+        sql_items = sql_utils.sql__get_all__by_specification_id__new(
+            db_filepath,
+            specifications_modbus_function_fc05_table_name,
+            specification_id,
+        )
+        sql_item = sql_items[0]
+        print(json.dumps(sql_item, indent=4))
+        # quit()
+        specification_modbus_function_fc05_request_intro_text = sql_item['specification_modbus_function_fc05_request_intro_text']
+        specification_modbus_function_fc05_request_output_address_text = sql_item['specification_modbus_function_fc05_request_output_address_text']
+        specification_modbus_function_fc05_request_output_value_text = sql_item['specification_modbus_function_fc05_request_output_value_text']
+        specification_modbus_function_fc05_response_intro_text = sql_item['specification_modbus_function_fc05_response_intro_text']
+        specification_modbus_function_fc05_response_output_address_text = sql_item['specification_modbus_function_fc05_response_output_address_text']
+        specification_modbus_function_fc05_response_output_value_text = sql_item['specification_modbus_function_fc05_response_output_value_text']
+
+        ###
+        specifications_modbus_function_fc05_request_text_intro_text.delete("1.0", tk.END)
+        specifications_modbus_function_fc05_request_text_intro_text.insert("1.0", specification_modbus_function_fc05_request_intro_text)
+        specifications_modbus_function_fc05_request_entry_output_address_text.delete(0, tk.END)
+        specifications_modbus_function_fc05_request_entry_output_address_text.insert(0, specification_modbus_function_fc05_request_output_address_text)
+        specifications_modbus_function_fc05_request_entry_output_value_text.delete(0, tk.END)
+        specifications_modbus_function_fc05_request_entry_output_value_text.insert(0, specification_modbus_function_fc05_request_output_value_text)
+        
+        specifications_modbus_function_fc05_response_text_intro_text.delete("1.0", tk.END)
+        specifications_modbus_function_fc05_response_text_intro_text.insert("1.0", specification_modbus_function_fc05_response_intro_text)
+        specifications_modbus_function_fc05_response_entry_output_address_text.delete(0, tk.END)
+        specifications_modbus_function_fc05_response_entry_output_address_text.insert(0, specification_modbus_function_fc05_response_output_address_text)
+        specifications_modbus_function_fc05_response_entry_output_value_text.delete(0, tk.END)
+        specifications_modbus_function_fc05_response_entry_output_value_text.insert(0, specification_modbus_function_fc05_response_output_value_text)
+        
 
 def tk_specifications_move_record(direction):
     selected = specifications_tree.selection()
@@ -2434,7 +2468,6 @@ def tk_specifications_modbus_set():
     item = specifications_tree.selection()[0]
     specification_id = specifications_tree.item(item)["values"][0]
     print(specification_id)
-    # jump
     fields = {
         'specification_id': specification_id,
         'specification_modbus_mode_text': specification_modbus_mode_text,
@@ -3114,7 +3147,6 @@ def tk_specifications_modbus_register_map_range_move_record(direction):
             specifications_modbus_register_map_range_tree.see(item)
             break
 
-# ;jump
 def tk_specifications_modbus_function_fc01_set():
     specifications_modbus_function_fc01_request_intro_text = specifications_modbus_function_fc01_request_text_intro_text.get("1.0", tk.END)
     specifications_modbus_function_fc01_request_starting_address_text = specifications_modbus_function_fc01_request_entry_starting_address_text.get()
@@ -3181,6 +3213,58 @@ def tk_specifications_modbus_function_fc01_set():
     res = sql_utils.sql_specifications_modbus_write_get_all(
         db_filepath, 
         specifications_modbus_function_fc01_table_name,
+    )
+    print(json.dumps(res, indent=4))
+
+# ;jump
+def tk_specifications_modbus_function_fc05_set():
+    specifications_modbus_function_fc05_request_intro_text = specifications_modbus_function_fc05_request_text_intro_text.get("1.0", tk.END)
+    specifications_modbus_function_fc05_request_output_address_text = specifications_modbus_function_fc05_request_entry_output_address_text.get()
+    specifications_modbus_function_fc05_request_output_value_text = specifications_modbus_function_fc05_request_entry_output_value_text.get()
+    specifications_modbus_function_fc05_response_intro_text = specifications_modbus_function_fc05_response_text_intro_text.get("1.0", tk.END)
+    specifications_modbus_function_fc05_response_output_address_text = specifications_modbus_function_fc05_response_entry_output_address_text.get()
+    specifications_modbus_function_fc05_response_output_value_text = specifications_modbus_function_fc05_response_entry_output_value_text.get()
+    if specifications_modbus_function_fc05_request_intro_text.strip() == '':
+        print('ERR: specifications_modbus_function_fc05_request_intro_text text NOT valid')
+        return
+    if specifications_modbus_function_fc05_request_output_address_text.strip() == '':
+        print('ERR: specifications_modbus_function_fc05_request_output_address_text text NOT valid')
+        return
+    if specifications_modbus_function_fc05_request_output_value_text.strip() == '':
+        print('ERR: specifications_modbus_function_fc05_request_output_value_text text NOT valid')
+        return
+    if specifications_modbus_function_fc05_response_intro_text.strip() == '':
+        print('ERR: specifications_modbus_function_fc05_response_intro_text text NOT valid')
+        return
+    if specifications_modbus_function_fc05_response_output_address_text.strip() == '':
+        print('ERR: specifications_modbus_function_fc05_response_output_address_text text NOT valid')
+        return
+    if specifications_modbus_function_fc05_response_output_value_text.strip() == '':
+        print('ERR: specifications_modbus_function_fc05_response_output_value_text text NOT valid')
+        return
+    if not specifications_tree.selection(): return
+    item = specifications_tree.selection()[0]
+    specification_id = specifications_tree.item(item)["values"][0]
+    ###
+    fields = {
+        'specification_id': specification_id,
+        'specification_modbus_function_fc05_request_intro_text': specifications_modbus_function_fc05_request_intro_text,
+        'specification_modbus_function_fc05_request_output_address_text': specifications_modbus_function_fc05_request_output_address_text,
+        'specification_modbus_function_fc05_request_output_value_text': specifications_modbus_function_fc05_request_output_value_text,
+        'specification_modbus_function_fc05_response_intro_text': specifications_modbus_function_fc05_response_intro_text,
+        'specification_modbus_function_fc05_response_output_address_text': specifications_modbus_function_fc05_response_output_address_text,
+        'specification_modbus_function_fc05_response_output_value_text': specifications_modbus_function_fc05_response_output_value_text,
+    }
+
+    sql_utils.sql__set__new(
+        db_filepath,
+        specifications_modbus_function_fc05_table_name,
+        specification_id,
+        fields,
+    )
+    res = sql_utils.sql_specifications_modbus_write_get_all(
+        db_filepath, 
+        specifications_modbus_function_fc05_table_name,
     )
     print(json.dumps(res, indent=4))
 
@@ -4044,6 +4128,7 @@ def markdown_specifications_create():
             #     ---
             # ''')
 
+        # jump
         elif specification_template_text.strip().lower() == 'modbus_fc01':
             sql_items = sql_utils.sql__get_all__by_specification_id__new(
                 db_filepath,
@@ -4077,7 +4162,6 @@ def markdown_specifications_create():
             specifications_modbus_function_code_text = '1'
             # print(json.dumps(items, indent=4))
             # quit()
-            # jump
             specifications_modbus_read_request_starting_address_hb_text = (int(specification_modbus_function_fc01_request_starting_address_text) >> 8) & 0xFF
             specifications_modbus_read_request_starting_address_lb_text = int(specification_modbus_function_fc01_request_starting_address_text) & 0xFF
             specifications_modbus_function_fc01_request_quantity_of_coils_hb_text = (int(specification_modbus_function_fc01_request_quantity_of_coils_text) >> 8) & 0xFF
@@ -4171,7 +4255,6 @@ def markdown_specifications_create():
             specification_modbus_function_code_text = '1'
             # print(json.dumps(items, indent=4))
             # quit()
-            # jump
             # specification_modbus_function_fc01_response_coil_status_hb_text = (int(specification_modbus_function_fc01_response_coil_status_text) >> 8) & 0xFF
             # specification_modbus_function_fc01_response_coil_status_lb_text = int(specification_modbus_function_fc01_response_coil_status_text) & 0xFF
             specification_modbus_function_fc01_response_coil_status_hb_text = specification_modbus_function_fc01_response_coil_status_text
@@ -4275,7 +4358,7 @@ def markdown_specifications_create():
                 {{
                     // ...
 
-                    const char* address_coil_{adr} = "{adr}";
+                    const char* address_coil_{adr} = "0000{adr}";
                     uint16_t address_coil_{adr}_zero_based = atoi(address_coil_{adr}) - 1;
                     ret = node.readDiscreteInputs(address_coil_{adr}_zero_based, {qty});
                     if (ret == node.ku8MBSuccess)
@@ -4301,8 +4384,22 @@ def markdown_specifications_create():
             ''')
             byte_count = specification_modbus_function_fc01_response_byte_count_text
             coil_status = specification_modbus_function_fc01_response_coil_status_text
+
             output_text += dedent(f'''
                 ```arduino
+                #include <ModbusSlave.h>      
+                
+                HardwareSerial rs485_serial(1);          
+                #define RE_DE_PIN 16
+
+                Modbus slave(rs485_serial, 1, RE_DE_PIN);
+
+                // ...
+
+                uint8_t relay1_state = LOW;
+                
+                // ...
+
                 void setup() 
                 {{
                     // ...
@@ -4310,31 +4407,40 @@ def markdown_specifications_create():
                     slave.cbVector[CB_READ_DISCRETE_INPUTS] = readDiscreteInputs; // FC02
                     
                     // ...
+                    
+                    slave.begin(9600);
                 }}
 
                 void loop()
                 {{
+                    // ...
 
-                    uint8_t readDiscreteInputs(uint8_t fc, uint16_t address, uint16_t length, void* data)
+                    slave.poll();
+
+                    // ...
+                }}
+
+                uint8_t readDiscreteInputs(uint8_t fc, uint16_t address, uint16_t length, void* data)
+                {{
+                    // Serial.printf("FC=%u, Address=%u, Length=%u -> ", fc, address, length);
+
+                    if (length != {byte_count}) return STATUS_ILLEGAL_DATA_VALUE;
+                        
+                    // ...
+
+                    if (address == {adr})
                     {{
-                        Serial.printf("FC=%u, Address=%u, Length=%u -> ", fc, address, length);
+                        // Serial.print("RELAY {adr} STATE: ");
+                        // Serial.println(relay1_state);
 
-                        if (length != {byte_count}) return STATUS_ILLEGAL_DATA_VALUE;
-                            
-                        // ...
-
-                        if (address == {adr})
-                        {{
-                            Serial.print("RELAY {adr} STATE: ");
-                            Serial.println(relay1_state);
-                            slave.writeCoilToBuffer({adr}, relay1_state);
-                            return STATUS_OK;
-                        }}
-                    
-                        // ...
-
-                        return STATUS_ILLEGAL_DATA_ADDRESS;
+                        slave.writeCoilToBuffer({adr}, relay1_state);
+                        
+                        return STATUS_OK;
                     }}
+                
+                    // ...
+
+                    return STATUS_ILLEGAL_DATA_ADDRESS;
                 }}
                 ```
             ''')
@@ -4384,6 +4490,331 @@ def markdown_specifications_create():
                 | --------------------------------- | ------------------------------------ |
                 {registers_table_rows}
             ''')
+
+
+        # jump            
+        elif specification_template_text.strip().lower() == 'modbus_fc05':
+            sql_items = sql_utils.sql__get_all__by_specification_id__new(
+                db_filepath,
+                specifications_modbus_function_fc05_table_name,
+                specification_id,
+            )
+            sql_item = sql_items[0]
+            print(json.dumps(sql_item, indent=4))
+            # quit()
+            specification_modbus_function_fc05_request_intro_text = sql_item['specification_modbus_function_fc05_request_intro_text']
+            specification_modbus_function_fc05_request_output_address_text = sql_item['specification_modbus_function_fc05_request_output_address_text']
+            specification_modbus_function_fc05_request_output_value_text = sql_item['specification_modbus_function_fc05_request_output_value_text']
+            specification_modbus_function_fc05_response_intro_text = sql_item['specification_modbus_function_fc05_response_intro_text']
+            specification_modbus_function_fc05_response_output_address_text = sql_item['specification_modbus_function_fc05_response_output_address_text']
+            specification_modbus_function_fc05_response_output_value_text = sql_item['specification_modbus_function_fc05_response_output_value_text']
+            ###
+            print(specification_modbus_function_fc05_request_intro_text)
+            print(specification_modbus_function_fc05_request_output_address_text)
+            print(specification_modbus_function_fc05_request_output_value_text)
+            print(specification_modbus_function_fc05_response_intro_text)
+            print(specification_modbus_function_fc05_response_output_address_text)
+            print(specification_modbus_function_fc05_response_output_value_text)
+            # quit()
+            output_text += dedent(f'''
+                {specification_modbus_function_fc05_request_intro_text}
+            ''')
+            ###
+            items = sql_specifications_modbus_get_all()
+            item = items[0]
+            specifications_modbus_device_id_text = item['specification_modbus_device_id_text']
+            specifications_modbus_function_code_text = '5'
+            # print(json.dumps(items, indent=4))
+            # quit()
+            specifications_modbus_function_fc05_request_output_address_hb_text = (int(specification_modbus_function_fc05_request_output_address_text) >> 8) & 0xFF
+            specifications_modbus_function_fc05_request_output_address_lb_text = int(specification_modbus_function_fc05_request_output_address_text) & 0xFF
+            specifications_modbus_function_fc05_response_output_value_hb_text = (int(specification_modbus_function_fc05_response_output_value_text) >> 8) & 0xFF
+            specifications_modbus_function_fc05_response_output_value_lb_text = int(specification_modbus_function_fc05_response_output_value_text) & 0xFF
+            hex_list = [
+                f'{specifications_modbus_device_id_text}',
+                f'{specifications_modbus_function_code_text}',
+                f'{specifications_modbus_function_fc05_request_output_address_hb_text}',
+                f'{specifications_modbus_function_fc05_request_output_address_lb_text}',
+                f'{specifications_modbus_function_fc05_response_output_value_hb_text}',
+                f'{specifications_modbus_function_fc05_response_output_value_lb_text}',
+            ]
+            print(json.dumps(hex_list, indent=4))
+            # quit()
+            try: 
+                data = bytes(int(x, 16) for x in hex_list)
+                crc = crc16(data)
+                high_byte = (crc >> 8) & 0xFF
+                low_byte  = crc & 0xFF
+            except:
+                high_byte = 'XX'
+                low_byte  = 'XX'
+                high_byte = 0
+                low_byte  = 0
+            ###
+            output_text += dedent(f'''
+                | Field                             | Value (HEX)                          |
+                | --------------------------------- | ------------------------------------ |
+                | Slave Address                     | {str(specifications_modbus_device_id_text).zfill(2)} |
+                | Function Code                     | {str(specifications_modbus_function_code_text).zfill(2)} |
+                | Output Address - High Byte        | {str(specifications_modbus_function_fc05_request_output_address_hb_text).zfill(2)} |
+                | Output Address - Low Byte         | {str(specifications_modbus_function_fc05_request_output_address_lb_text).zfill(2)} |
+                | Output Value - High Byte          | {str(specifications_modbus_function_fc05_response_output_value_hb_text).zfill(2)} |
+                | Output Value - Low Byte           | {str(specifications_modbus_function_fc05_response_output_value_lb_text).zfill(2)} |
+                | CRC-16 - High Byte                | {high_byte:02X} |
+                | CRC-16 - Low Byte                 | {low_byte:02X}  |
+            ''')
+            data_frame = ' '.join([
+                f'{specifications_modbus_device_id_text}', 
+                f'{specifications_modbus_function_code_text}', 
+                f'{specifications_modbus_function_fc05_request_output_address_hb_text}', 
+                f'{specifications_modbus_function_fc05_request_output_address_hb_text}', 
+                f'{specifications_modbus_function_fc05_response_output_value_hb_text}', 
+                f'{specifications_modbus_function_fc05_response_output_value_hb_text}', 
+                f'{low_byte:02X}',
+                f'{high_byte:02X}',
+            ])
+            print(data_frame)
+            print(specifications_modbus_device_id_text)
+            print(specifications_modbus_function_code_text)
+            print(specifications_modbus_function_fc05_request_output_address_hb_text)
+            print(specifications_modbus_function_fc05_request_output_address_lb_text)
+            print(specifications_modbus_function_fc05_response_output_value_hb_text)
+            print(specifications_modbus_function_fc05_response_output_value_lb_text)
+            # quit()
+            output_text += dedent(f'''
+                The complete response data frame is: {data_frame}
+            ''')
+
+            """
+
+            ###
+            ###
+            ###
+
+            sql_items = sql_utils.sql__get_all__by_specification_id__new(
+                db_filepath,
+                specifications_modbus_function_fc01_table_name,
+                specification_id,
+            )
+            ###
+            specification_modbus_function_fc01_request_intro_text = sql_item['specification_modbus_function_fc01_request_intro_text']
+            specification_modbus_function_fc01_request_starting_address_text = sql_item['specification_modbus_function_fc01_request_starting_address_text']
+            specification_modbus_function_fc01_request_quantity_of_coils_text = sql_item['specification_modbus_function_fc01_request_quantity_of_coils_text']
+            specification_modbus_function_fc01_response_intro_text = sql_item['specification_modbus_function_fc01_response_intro_text']
+            specification_modbus_function_fc01_response_byte_count_text = sql_item['specification_modbus_function_fc01_response_byte_count_text']
+            specification_modbus_function_fc01_response_coil_status_text = sql_item['specification_modbus_function_fc01_response_coil_status_text']
+            ###
+            print(specification_modbus_function_fc01_request_intro_text)
+            print(specification_modbus_function_fc01_request_starting_address_text)
+            print(specification_modbus_function_fc01_request_quantity_of_coils_text)
+            print(specification_modbus_function_fc01_response_intro_text)
+            print(specification_modbus_function_fc01_response_byte_count_text)
+            print(specification_modbus_function_fc01_response_coil_status_text)
+            ###
+            output_text += dedent(f'''
+                {specification_modbus_function_fc01_response_intro_text}
+            ''')
+            ###
+            items = sql_specifications_modbus_get_all()
+            item = items[0]
+            specification_modbus_device_id_text = item['specification_modbus_device_id_text']
+            specification_modbus_function_code_text = '1'
+            # print(json.dumps(items, indent=4))
+            # quit()
+            # specification_modbus_function_fc01_response_coil_status_hb_text = (int(specification_modbus_function_fc01_response_coil_status_text) >> 8) & 0xFF
+            # specification_modbus_function_fc01_response_coil_status_lb_text = int(specification_modbus_function_fc01_response_coil_status_text) & 0xFF
+            specification_modbus_function_fc01_response_coil_status_hb_text = specification_modbus_function_fc01_response_coil_status_text
+            specification_modbus_function_fc01_response_coil_status_lb_text = specification_modbus_function_fc01_response_coil_status_text
+            hex_list = [
+                f'{specification_modbus_device_id_text}',
+                f'{specification_modbus_function_code_text}',
+                f'{specification_modbus_function_fc01_response_byte_count_text}',
+                f'{specification_modbus_function_fc01_response_coil_status_hb_text}',
+                f'{specification_modbus_function_fc01_response_coil_status_lb_text}',
+            ]
+            print(json.dumps(hex_list, indent=4))
+            ###
+            try: 
+                data = bytes(int(x, 16) for x in hex_list)
+                crc = crc16(data)
+                high_byte = (crc >> 8) & 0xFF
+                low_byte  = crc & 0xFF
+                high_byte = f'{high_byte:02X}'
+                low_byte = f'{low_byte:02X}'
+            except:
+                high_byte = 'XX'
+                low_byte  = 'XX'
+            output_text += dedent(f'''
+                | Field                           | Value (HEX)                          |
+                | --------------------------------- | ------------------------------------ |
+                | Slave Address                     | {str(specification_modbus_device_id_text)} |
+                | Function Code                     | {str(specification_modbus_function_code_text)} |
+                | Byte Count                        | {str(specification_modbus_function_fc01_response_byte_count_text)} |
+                | Register Data - High Byte         | {str(specification_modbus_function_fc01_response_coil_status_hb_text)} |
+                | Register Data - Low Byte          | {str(specification_modbus_function_fc01_response_coil_status_lb_text)} |
+                | CRC-16 - High Byte                | {high_byte} |
+                | CRC-16 - Low Byte                 | {low_byte}  |
+            ''')
+            data_frame = ' '.join([
+                specification_modbus_device_id_text, 
+                specification_modbus_function_code_text, 
+                specification_modbus_function_fc01_response_byte_count_text, 
+                specification_modbus_function_fc01_response_coil_status_hb_text, 
+                specification_modbus_function_fc01_response_coil_status_lb_text, 
+                f'{low_byte}',
+                f'{high_byte}',
+            ])
+            print(data_frame)
+            print(specification_modbus_device_id_text)
+            print(specification_modbus_function_code_text)
+            print(specification_modbus_function_fc01_response_byte_count_text)
+            print(specification_modbus_function_fc01_response_coil_status_hb_text)
+            print(specification_modbus_function_fc01_response_coil_status_lb_text)
+            # quit()
+
+            output_text += dedent(f'''
+                The complete response data frame is: {data_frame}
+            ''')
+            
+            output_text += dedent(f'''
+                ---
+            ''')
+
+            ###
+            ###
+            ###
+
+            output_text += dedent(f'''
+                The Relay Module (Slave) shall respond to CORE (Master) with an Error code if the request is not valid using the following message.
+            ''')
+            output_text += dedent(f'''
+                | Field                           | Value (HEX)                          |
+                | --------------------------------- | ------------------------------------ |
+                | Slave Address                     | {str(specification_modbus_device_id_text)} |
+                | Function Code                     | {str(specification_modbus_function_code_text)} |
+                | Exception Code                    | XX |
+                | CRC-16 - High Byte                | XX |
+                | CRC-16 - Low Byte                 | XX |
+            ''')
+
+            data_frame = ' '.join([
+                specification_modbus_device_id_text, 
+                specification_modbus_function_code_text, 
+                f'XX', 
+                f'XX',
+                f'XX',
+            ])
+
+            output_text += dedent(f'''
+                The complete response data frame is: {data_frame}
+            ''')
+            
+            output_text += dedent(f'''
+                ---
+            ''')
+
+            output_text += dedent(f'''
+                Example CORE (Master) Code:
+            ''')
+            adr = specification_modbus_function_fc01_request_starting_address_text
+            qty = specification_modbus_function_fc01_request_quantity_of_coils_text
+            output_text += dedent(f'''
+                ```arduino
+                void loop()
+                {{
+                    // ...
+
+                    const char* address_coil_{adr} = "0000{adr}";
+                    uint16_t address_coil_{adr}_zero_based = atoi(address_coil_{adr}) - 1;
+                    ret = node.readDiscreteInputs(address_coil_{adr}_zero_based, {qty});
+                    if (ret == node.ku8MBSuccess)
+                    {{
+                        int nn = node.getResponseBuffer(0);
+                        Serial.print("digital read RELAY_DRIVER_{adr}_PIN:");
+                        Serial.println(nn);
+                        lcd.setCursor(0, 1);
+                        lcd.print(nn);
+                    }}
+                    
+                    // ...
+                }}
+                ```
+            ''')
+            
+            output_text += dedent(f'''
+                ---
+            ''')
+
+            output_text += dedent(f'''
+                Example Module Realy (Slave) Code:
+            ''')
+            byte_count = specification_modbus_function_fc01_response_byte_count_text
+            coil_status = specification_modbus_function_fc01_response_coil_status_text
+
+            output_text += dedent(f'''
+                ```arduino
+                #include <ModbusSlave.h>      
+                
+                HardwareSerial rs485_serial(1);          
+                #define RE_DE_PIN 16
+
+                Modbus slave(rs485_serial, 1, RE_DE_PIN);
+
+                // ...
+
+                uint8_t relay1_state = LOW;
+                
+                // ...
+
+                void setup() 
+                {{
+                    // ...
+
+                    slave.cbVector[CB_READ_DISCRETE_INPUTS] = readDiscreteInputs; // FC02
+                    
+                    // ...
+                    
+                    slave.begin(9600);
+                }}
+
+                void loop()
+                {{
+                    // ...
+
+                    slave.poll();
+
+                    // ...
+                }}
+
+                uint8_t readDiscreteInputs(uint8_t fc, uint16_t address, uint16_t length, void* data)
+                {{
+                    // Serial.printf("FC=%u, Address=%u, Length=%u -> ", fc, address, length);
+
+                    if (length != {byte_count}) return STATUS_ILLEGAL_DATA_VALUE;
+                        
+                    // ...
+
+                    if (address == {adr})
+                    {{
+                        // Serial.print("RELAY {adr} STATE: ");
+                        // Serial.println(relay1_state);
+
+                        slave.writeCoilToBuffer({adr}, relay1_state);
+                        
+                        return STATUS_OK;
+                    }}
+                
+                    // ...
+
+                    return STATUS_ILLEGAL_DATA_ADDRESS;
+                }}
+                ```
+            ''')
+            """
+
+            # output_text += dedent(f'''
+            #     ---
+            # ''')
             
             
 
@@ -5702,6 +6133,128 @@ tk.Button(
     command=tk_specifications_modbus_write_delete
 ).pack(fill="x", padx=(padx, padx), pady=(10, 0))
 
+
+
+# MODBUS - FUNCTION - FC05
+# ..........................................................
+
+specifications_frame_center_bottom_modbus_function_fc05_tab = tk.Frame(specifications_frame_modbus_function_tabs)
+specifications_frame_modbus_function_tabs.add(specifications_frame_center_bottom_modbus_function_fc05_tab, text="FC05")
+
+specifications_frame_modbus_function_fc05 = tk.Frame(specifications_frame_center_bottom_modbus_function_fc05_tab)
+specifications_frame_modbus_function_fc05.pack(side="left", fill="both", expand=True)
+
+
+# MODBUS - FUNCTION - FC05 - DESCRIPTION
+# ..........................................................
+
+frame_width = 220
+
+specifications_frame_modbus_function_fc05_col_1 = tk.LabelFrame(specifications_frame_modbus_function_fc05, text="Description", width=frame_width)
+specifications_frame_modbus_function_fc05_col_1.pack(side="left", fill="y")
+specifications_frame_modbus_function_fc05_col_1.pack_propagate(False)
+
+label_w = frame_width - padx - padx - padx
+
+tk.Label(
+    specifications_frame_modbus_function_fc05_col_1,
+    text="05 (0x05) Read Coils",
+    width=label_w,
+    wraplength=label_w,
+    anchor="nw",
+).pack(side="top", padx=(padx, padx), pady=(10, 0))
+
+tk.Label(
+    specifications_frame_modbus_function_fc05_col_1,
+    text='''
+This function code is used to write a single output to either ON or OFF in a remote device.
+The requested ON/OFF state is specified by a constant in the request data field. A value of FF
+00 hex requests the output to be ON. A value of 00 00 requests it to be OFF. All other values
+are illegal and will not affect the output.
+The Request PDU specifies the address of the coil to be forced. Coils are addressed starting
+at zero. Therefore coil numbered 1 is addressed as 0. The requested ON/OFF state is
+specified by a constant in the Coil Value field. A value of 0XFF00 requests the coil to be ON.
+A value of 0X0000 requests the coil to be off. All other values are illegal and will not affect the
+coil.'''.replace('\n', ' '),
+    width=label_w,
+    wraplength=label_w,
+    anchor="nw",
+    justify="left",
+).pack(side="top", padx=(padx, padx), pady=(10, 0))
+
+
+# MODBUS - FUNCTION - FC05 - REQUEST
+# ..........................................................
+
+specifications_frame_modbus_function_fc05_col_2 = tk.LabelFrame(specifications_frame_modbus_function_fc05, text="Request", width=frame_width)
+specifications_frame_modbus_function_fc05_col_2.pack(side="left", fill="y")
+specifications_frame_modbus_function_fc05_col_2.pack_propagate(False)
+
+tk.Label(specifications_frame_modbus_function_fc05_col_2, text="Prose").pack(anchor="w", pady=(10, 0), padx=(padx, padx))
+specifications_modbus_function_fc05_request_text_intro_text = tk.Text(specifications_frame_modbus_function_fc05_col_2, wrap="word", height=5)
+specifications_modbus_function_fc05_request_text_intro_text.pack(fill="x", padx=(padx, padx))
+
+label_w = 18
+
+specifications_modbus_function_fc05_request_frame_output_address = tk.Frame(specifications_frame_modbus_function_fc05_col_2)
+specifications_modbus_function_fc05_request_frame_output_address.pack(side="top", anchor="nw", fill="x")
+tk.Label(specifications_modbus_function_fc05_request_frame_output_address, text="Output Address", width=label_w, anchor="w",).pack(side="left", padx=(padx, padx), pady=(10, 0))
+specifications_modbus_function_fc05_request_entry_output_address_text = tk.Entry(specifications_modbus_function_fc05_request_frame_output_address)
+specifications_modbus_function_fc05_request_entry_output_address_text.pack(side="left", padx=(padx, padx), pady=(10, 0))
+specifications_modbus_function_fc05_request_entry_output_address_text.insert(0, "1")
+
+specifications_modbus_function_fc05_request_frame_output_value = tk.Frame(specifications_frame_modbus_function_fc05_col_2)
+specifications_modbus_function_fc05_request_frame_output_value.pack(side="top", anchor="nw", fill="x")
+tk.Label(specifications_modbus_function_fc05_request_frame_output_value, text="Output Value", width=label_w, anchor="w",).pack(side="left", padx=(padx, padx), pady=(10, 0))
+specifications_modbus_function_fc05_request_entry_output_value_text = tk.Entry(specifications_modbus_function_fc05_request_frame_output_value)
+specifications_modbus_function_fc05_request_entry_output_value_text.pack(side="left", padx=(padx, padx), pady=(10, 0))
+specifications_modbus_function_fc05_request_entry_output_value_text.insert(0, "1")
+
+
+# MODBUS - FUNCTION - FC05 - RESPONSE
+# ..........................................................
+
+specifications_frame_modbus_function_fc05_col_3 = tk.LabelFrame(specifications_frame_modbus_function_fc05, text="Response", width=frame_width)
+specifications_frame_modbus_function_fc05_col_3.pack(side="left", fill="y")
+specifications_frame_modbus_function_fc05_col_3.pack_propagate(False)
+
+# jump
+tk.Label(specifications_frame_modbus_function_fc05_col_3, text="Prose").pack(anchor="w", pady=(10, 0), padx=(padx, padx))
+specifications_modbus_function_fc05_response_text_intro_text = tk.Text(specifications_frame_modbus_function_fc05_col_3, wrap="word", height=5)
+specifications_modbus_function_fc05_response_text_intro_text.pack(fill="x", padx=(padx, padx))
+
+specifications_modbus_function_fc05_response_frame_output_address = tk.Frame(specifications_frame_modbus_function_fc05_col_3)
+specifications_modbus_function_fc05_response_frame_output_address.pack(side="top", anchor="nw", fill="x")
+tk.Label(specifications_modbus_function_fc05_response_frame_output_address, text="Output Address", width=label_w, anchor="w",).pack(side="left", padx=(padx, padx), pady=(10, 0))
+specifications_modbus_function_fc05_response_entry_output_address_text = tk.Entry(specifications_modbus_function_fc05_response_frame_output_address)
+specifications_modbus_function_fc05_response_entry_output_address_text.pack(side="left", padx=(padx, padx), pady=(10, 0))
+specifications_modbus_function_fc05_response_entry_output_address_text.insert(0, "1")
+
+specifications_modbus_function_fc05_response_frame_output_value = tk.Frame(specifications_frame_modbus_function_fc05_col_3)
+specifications_modbus_function_fc05_response_frame_output_value.pack(side="top", anchor="nw", fill="x")
+tk.Label(specifications_modbus_function_fc05_response_frame_output_value, text="Output Value", width=label_w, anchor="w",).pack(side="left", padx=(padx, padx), pady=(10, 0))
+specifications_modbus_function_fc05_response_entry_output_value_text = tk.Entry(specifications_modbus_function_fc05_response_frame_output_value)
+specifications_modbus_function_fc05_response_entry_output_value_text.pack(side="left", padx=(padx, padx), pady=(10, 0))
+specifications_modbus_function_fc05_response_entry_output_value_text.insert(0, "X")
+
+# MODBUS - FUNCTION - FC05 - ACTIONS
+# ..........................................................
+
+specifications_frame_modbus_function_fc05_col_5 = tk.LabelFrame(specifications_frame_modbus_function_fc05, text="Actions", width=frame_width)
+specifications_frame_modbus_function_fc05_col_5.pack(side="left", fill="y")
+specifications_frame_modbus_function_fc05_col_5.pack_propagate(False)
+
+tk.Button(
+    specifications_frame_modbus_function_fc05_col_5,
+    text="Set",
+    command=tk_specifications_modbus_function_fc05_set
+).pack(fill="x", padx=(padx, padx), pady=(10, 0))
+
+# tk.Button(
+#     specifications_frame_modbus_function_fc05_col_5,
+#     text="Delete",
+#     command=tk_specifications_modbus_write_delete
+# ).pack(fill="x", padx=(padx, padx), pady=(10, 0))
 
 
 

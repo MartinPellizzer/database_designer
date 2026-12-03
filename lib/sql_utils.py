@@ -1326,3 +1326,14 @@ specifications_modbus_general_fields = [
     'specification_modbus_stop_bits_text', 
     'specification_modbus_parity_text',
 ]
+
+specifications_modbus_function_fc05_fields = [
+    'specification_modbus_function_fc05_id',
+    'specification_id',
+    'specification_modbus_function_fc05_request_intro_text',
+    'specification_modbus_function_fc05_request_output_address_text',
+    'specification_modbus_function_fc05_request_output_value_text',
+    'specification_modbus_function_fc05_response_intro_text',
+    'specification_modbus_function_fc05_response_output_address_text',
+    'specification_modbus_function_fc05_response_output_value_text',
+]
